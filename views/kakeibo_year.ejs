@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>年一覧</title>
+</head>
+<body>
+    <h1>年一覧</h1>
+
+    <ul>
+        <% for (let year of data) { %>
+            <li>
+                <a href="/kakeibo/month?year=<%= year %>">
+                    <%= year %>年
+                </a>
+            </li>
+        <% } %>
+    </ul>
+
+    <a href="/kakeibo">一覧に戻る</a>
+</body>
+</html>
