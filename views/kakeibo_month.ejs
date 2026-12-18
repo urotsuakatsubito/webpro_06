@@ -5,18 +5,17 @@
     <title>月一覧</title>
 </head>
 <body>
-    <h1>月一覧</h1>
+    <h1><%= year %>年の月一覧</h1>
 
     <ul>
         <% for (let month of data) { %>
             <li>
-                <a href="/kakeibo/month?year=<%= year %>">
-                    <%= year %>年
-                </a>
+        <a href="/kakeibo/day?year=<%= year %>&amp;month=<%= month %>">
+            <%= month %>月
+        </a>
             </li>
         <% } %>
     </ul>
-
-    <a href="/kakeibo">一覧に戻る</a>
+    <a href="/kakeibo/year">年一覧に戻る</a>
 </body>
 </html>

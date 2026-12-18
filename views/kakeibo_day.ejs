@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>日一覧</title>
+</head>
+<body>
+    <h1><%= year %>年の<%= month %>月の日一覧</h1>
+
+    <ul>
+        <% for (let day of data) { %>
+            <li>
+        <a href="/kakeibo/detail?year=<%= year %>&amp;month=<%= month %>&amp;day=<%= day %>">
+            <%= day %>日
+        </a>
+            </li>
+        <% } %>
+    </ul>
+    <a href="/kakeibo/year">年一覧に戻る</a>
+    <a href="/kakeibo/month?year=<%= year %>">月一覧に戻る</a>
+</body>
+</html>

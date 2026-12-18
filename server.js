@@ -48,6 +48,23 @@ app.get("/kakeibo/month", (req, res) => {
     res.render("kakeibo_month", {year: year, data: months});
 });
 
+app.get("/kakeibo/day", (req, res) => {
+    const now = new Date();
+    const year = Number(req.query.year ?? now.getFullYear());
+    const month = Number(req.query.month ?? (now.getMonth() + 1));
+    const days = [];
+
+    for (let row of kakeibo) {
+        if (row.year === year && row.month === month && !days.includes(row.day)) {
+            days.push(row.day);
+        }
+    }
+
+    days.sort((a, b) => a - b);
+
+    res.render("kakeibo_day",{year:year,month:month,data:days});
+});
+
 //app.post()
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
