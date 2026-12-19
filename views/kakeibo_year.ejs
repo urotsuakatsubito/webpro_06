@@ -8,13 +8,23 @@
     <h1>年一覧</h1>
 
     <ul>
-        <% for (let year of data) { %>
-            <li>
+<table>
+    <tr>
+        <th>年</th>
+        <th>合計金額</th>
+    </tr>
+
+    <% for (let year of data) { %>
+        <tr>
+            <td>
                 <a href="/kakeibo/month?year=<%= year %>">
                     <%= year %>年
                 </a>
-            </li>
-        <% } %>
+            </td>
+            <td><%= totals[year].toLocaleString("ja-JP") %>円</td>
+        </tr>
+    <% } %>
+</table>
     </ul>
 
     <a href="/kakeibo">一覧に戻る</a>

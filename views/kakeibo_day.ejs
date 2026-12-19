@@ -7,15 +7,23 @@
 <body>
     <h1><%= year %>年の<%= month %>月の日一覧</h1>
 
-    <ul>
-        <% for (let day of data) { %>
-            <li>
-        <a href="/kakeibo/detail?year=<%= year %>&amp;month=<%= month %>&amp;day=<%= day %>">
-            <%= day %>日
-        </a>
-            </li>
-        <% } %>
-    </ul>
+<table>
+    <tr>
+        <th>日</th>
+        <th>合計金額</th>
+    </tr>
+
+    <% for (let day of data) { %>
+        <tr>
+            <td>
+                <a href="/kakeibo/detail?year=<%= year %>&amp;month=<%= month %>&amp;day=<%= day %>">
+                    <%= day %>日
+                </a>
+            </td>
+            <td><%= totals[day].toLocaleString("ja-JP") %>円</td>
+        </tr>
+    <% } %>
+</table>
     <a href="/kakeibo/year">年一覧に戻る</a>
     <a href="/kakeibo/month?year=<%= year %>">月一覧に戻る</a>
 </body>

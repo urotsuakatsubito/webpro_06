@@ -23,29 +23,36 @@ app.get("/kakeibo", (req, res) => {
 
 app.get("/kakeibo/year", (req, res) => {
     const years = [];
+    const totals = {};
 
     for (let row of kakeibo) {
         if (!years.includes(row.year)) {
             years.push(row.year);
+            totals[row.year] = 0;
         }
+        totals[row.year] += Number(row.fee);
     }
+    years.sort((a, b) => a - b);
 
-    res.render("kakeibo_year",{data:years});
+    res.render("kakeibo_year",{data:years,totals: totals});
 });
 
 app.get("/kakeibo/month", (req, res) => {
     const year = Number(req.query.year ?? new Date().getFullYear());
     const months = [];
+    const totals = {};
 
     for (let row of kakeibo) {
-        if (row.year === year && !months.includes(row.month)) {
-            months.push(row.month);
+        if (row.year === year) {
+            if (!months.includes(row.month)) {
+                months.push(row.month);
+                totals[row.month] = 0;
+            }
+            totals[row.month] += Number(row.fee);
         }
     }
-
     months.sort((a, b) => a - b);
-
-    res.render("kakeibo_month", {year: year, data: months});
+    res.render("kakeibo_month", {year: year, data: months, totals: totals});
 });
 
 app.get("/kakeibo/day", (req, res) => {
@@ -53,18 +60,40 @@ app.get("/kakeibo/day", (req, res) => {
     const year = Number(req.query.year ?? now.getFullYear());
     const month = Number(req.query.month ?? (now.getMonth() + 1));
     const days = [];
+    const totals = {};
 
     for (let row of kakeibo) {
-        if (row.year === year && row.month === month && !days.includes(row.day)) {
-            days.push(row.day);
+        if (row.year === year && row.month === month) {
+            if(!days.includes(row.day)){
+                days.push(row.day);
+                totals[row.day] = 0;
+            }
+            totals[row.day] += Number(row.fee);
         }
     }
 
     days.sort((a, b) => a - b);
 
-    res.render("kakeibo_day",{year:year,month:month,data:days});
+    res.render("kakeibo_day",{year:year,month:month,data:days,totals:totals});
 });
 
+app.get("/kakeibo/detail", (req, res) => {
+    const year = Number(req.query.year);
+    const month = Number(req.query.month);
+    const day = Number(req.query.day);
+    const details = [];
+    let total = 0;
+
+
+    for (let row of kakeibo) {
+        if (row.year === year && row.month === month && row.day === day) {
+            details.push(row);
+            total += Number(row.fee);
+        }
+    }
+
+    res.render("kakeibo_detail",{year: year, month: month, day: day, data: details, total:total});
+});
 //app.post()
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
