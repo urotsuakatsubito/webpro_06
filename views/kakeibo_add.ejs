@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>支出追加</title>
+</head>
+<body>
+    <h1>支出追加</h1>
+    <form action="/kakeibo/create" method="POST">
+
+    <label>出費日</label>
+    <input type="text" name="date"
+        placeholder="yyyy/mm/dd"
+        onfocus="this.type='date'"
+        onblur="if (!this.value) this.type='text'"
+        required>
+    <br>
+
+    <label>理由</label>
+    <input type="text" name="name" required>
+    <br>
+
+    <label>使用金額</label>
+    <input type="number" name="fee" min="1" required>円
+    <br>
+
+    <input type="submit" value="登録">
+
+</form>
+
+    <a href="/kakeibo">初期画面に戻る</a>
+</body>
+</html>

@@ -94,6 +94,9 @@ app.get("/kakeibo/detail", (req, res) => {
 
     res.render("kakeibo_detail",{year: year, month: month, day: day, data: details, total:total});
 });
-//app.post()
+
+app.get("/kakeibo/add", (req, res) => {
+    res.render("kakeibo_add");
+});
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
