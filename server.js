@@ -13,6 +13,14 @@ let kakeibo = [
 { id:5, year:2026, month:11, day:25, name:"無印", fee:1200},
 ];
 
+let nextId = 1;
+
+for (const row of kakeibo) {
+    if (row.id >= nextId) {
+        nextId = Number(row.id) + 1;
+    }
+}
+
 app.get("/kakeibo", (req, res) => {
     const now = new Date();
     const year = now.getFullYear();
@@ -97,6 +105,39 @@ app.get("/kakeibo/detail", (req, res) => {
 
 app.get("/kakeibo/add", (req, res) => {
     res.render("kakeibo_add");
+});
+
+app.post("/kakeibo/add", (req, res) => {
+    const date = req.body.date;
+    const name = req.body.name;
+    const fee = Number(req.body.fee);
+
+    const check = new Date(date);
+    if (Number.isNaN(check.getTime()) ||
+        check.toISOString().slice(0, 10) !== date) {
+        return res.status(400).send("出費日を確認してください");
+    }
+
+    if (typeof name !== "string" || !name.trim() ||
+        !Number.isSafeInteger(fee) || fee < 1) {
+        return res.status(400).send("支出先と使用金額を確認してください");
+    }
+
+    const [year, month, day] = date.split("-").map(Number);
+
+    const newData = {
+        id: nextId,
+        year: year,
+        month: month,
+        day: day,
+        name: name.trim(),
+        fee: fee
+    };
+
+    kakeibo.push(newData);
+    nextId++;
+
+    res.redirect(303, `/kakeibo/detail?year=${year}&month=${month}&day=${day}`);
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
