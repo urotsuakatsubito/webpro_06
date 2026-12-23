@@ -1,3 +1,4 @@
+"use strict";
 const express = require("express");
 const app = express();
 
@@ -22,11 +23,7 @@ for (const row of kakeibo) {
 }
 
 app.get("/kakeibo", (req, res) => {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth() + 1;
-
-    res.render("kakeibo", {year: year,month:month});
+     res.render("kakeibo");
 });
 
 app.get("/kakeibo/year", (req, res) => {
@@ -138,6 +135,36 @@ app.post("/kakeibo/add", (req, res) => {
     nextId++;
 
     res.redirect(303, `/kakeibo/detail?year=${year}&month=${month}&day=${day}`);
+});
+
+app.get("/kakeibo/edit", (req, res) => {
+    const data = [...kakeibo];
+
+    data.sort((a, b) => {
+        if (a.year !== b.year) {
+            return a.year - b.year;
+        }
+        if (a.month !== b.month) {
+            return a.month - b.month;
+        }
+        return a.day - b.day;
+    });
+
+    res.render("kakeibo_edit", { data: data });
+});
+
+app.delete("/kakeibo/:id", (req, res) => {
+    const id = Number(req.params.id);
+
+    const index = kakeibo.findIndex(row => row.id === id);
+
+    if (index === -1) {
+        return res.sendStatus(404);
+    }
+
+    kakeibo.splice(index, 1);
+
+    res.sendStatus(204);
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

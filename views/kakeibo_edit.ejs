@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>支出の変更</title>
+</head>
+<body>
+    <h1>支出の変更</h1>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>支出日</th>
+            <th>支出先</th>
+            <th>使用金額</th>
+            <th>操作</th>
+        </tr>
+
+        <% for (let row of data) { %>
+            <tr>
+                <td><%= row.id %></td>
+                <td><%= row.year %>年<%= row.month %>月<%= row.day %>日</td>
+                <td><%= row.name %></td>
+                <td><%= row.fee %>円</td>
+                <td>
+                <a href="/kakeibo/edit/<%= row.id %>">変更</a>
+                <button type="button" value="<%= row.id %>"onclick="deleteExpense(this.value)">削除
+                </button></td>
+            </tr>
+        <% } %>
+
+    </table>
+
+    <ul>
+        <li><a href="/kakeibo">初期画面に戻る</a></li>
+    </ul>
+</body>
+<script>
+"use strict";
+
+function deleteExpense(id) {
+    if (!confirm("ID " + id + " の支出を削除しますか？")) {
+        return;
+    }
+
+    fetch("/kakeibo/" + id, { method: "DELETE" })
+        .then(response => {
+            if (response.ok) {
+                location.reload();
+            } else {
+                alert("削除できませんでした");
+            }
+        })
+        .catch(() => {
+            alert("通信に失敗しました");
+        });
+}
+</script>
+</html>
