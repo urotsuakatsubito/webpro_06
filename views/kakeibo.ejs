@@ -1,17 +1,14 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <title>家計簿</title>
-</head>
-<body>
+<%- include('header', { title: '家計簿', section: 'kakeibo' }) %>
+<div class="page-heading">
     <h1>家計簿</h1>
-    <ul>
-    <li><a href="/kakeibo/year">年一覧</a></li>
-    <li><a href="/kakeibo/month">月一覧</a></li>
-    <li><a href="/kakeibo/day">日一覧</a></li>
-    <li><a href="/kakeibo/add">追加</a></li>
-    <li><a href="/kakeibo/edit">編集</a></li>
-</ul>
-</body>
-</html>
+    <a class="button" href="/kakeibo/add">支出を追加</a>
+</div>
+<nav class="actions" aria-label="家計簿の一覧">
+    <a class="button secondary" href="/kakeibo/year">年一覧</a>
+    <a class="button secondary" href="/kakeibo/month">月一覧（今年）</a>
+    <a class="button secondary" href="/kakeibo/day">日一覧（今月）</a>
+    <a class="button secondary" href="/kakeibo/edit">すべての支出を編集</a>
+</nav>
+<h2>最近の支出</h2>
+<%- include('kakeibo_rows', { showDate: true, showActions: false }) %>
+<%- include('footer') %>

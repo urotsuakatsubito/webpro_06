@@ -1,0 +1,6 @@
+<span class="keys">
+    <% for (const [index, key] of keys.split("+").entries()) { %>
+        <% if (index > 0) { %> + <% } %>
+        <kbd><%= key.trim() %></kbd>
+    <% } %>
+</span>

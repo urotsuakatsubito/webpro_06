@@ -1,0 +1,12 @@
+<div class="catalog-grid">
+    <% for (const row of data) { %>
+        <a class="record" href="<%= base %>/detail/<%= row.id %>">
+            <% if (isMark) { %><%- include("mark_icon", { icon: row.icon }) %><% } %>
+            <div>
+                <span class="group"><%= row[filter] %></span>
+                <h2><%= row.name %></h2>
+                <% if (!isMark) { %><%- include("keys", { keys: row.keys }) %><% } %>
+            </div>
+        </a>
+    <% } %>
+</div>

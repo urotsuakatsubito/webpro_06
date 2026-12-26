@@ -1,0 +1,23 @@
+<%- include('header', { title: row.name, section }) %>
+<a href="<%= base %>">← <%= title %>一覧に戻る</a>
+<article class="panel">
+    <div class="record-title">
+        <% if (isMark) { %><%- include('mark_icon', { icon: row.icon }) %><% } %>
+        <div>
+            <span class="group"><%= row[filter] %></span>
+            <h1><%= row.name %></h1>
+            <% if (!isMark) { %><%- include("keys", { keys: row.keys }) %><% } %>
+        </div>
+    </div>
+    <p class="description"><%= row.detail %></p>
+    <div class="actions">
+        <a class="button" href="<%= base %>/edit/<%= row.id %>">変更</a>
+        <button type="button" class="danger" data-delete="<%= base %>/<%= row.id %>"
+                data-name="「<%= row.name %>」" data-return="<%= base %>">削除</button>
+    </div>
+</article>
+<% if (related.length) { %>
+    <h2><%= isMark ? '同じ分類のマーク' : '別のOSでの同じ操作' %></h2>
+    <%- include('catalog_rows', { data: related }) %>
+<% } %>
+<%- include('footer') %>

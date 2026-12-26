@@ -1,29 +1,11 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <title>月一覧</title>
-</head>
-<body>
+<%- include('header', { title: '月一覧', section: 'kakeibo' }) %>
+<div class="page-heading">
     <h1><%= year %>年の月一覧</h1>
-
-<table>
-    <tr>
-        <th>月</th>
-        <th>合計金額</th>
-    </tr>
-
-    <% for (let month of data) { %>
-        <tr>
-            <td>
-                <a href="/kakeibo/day?year=<%= year %>&amp;month=<%= month %>">
-                    <%= month %>月
-                </a>
-            </td>
-            <td><%= totals[month].toLocaleString("ja-JP") %>円</td>
-        </tr>
-    <% } %>
-</table>
+    <a class="button" href="/kakeibo/add">支出を追加</a>
+</div>
+<%- include('kakeibo_totals', { unit: '月', next: '/kakeibo/day?year=' + year + '&month=' }) %>
+<div class="actions">
     <a href="/kakeibo/year">年一覧に戻る</a>
-</body>
-</html>
+    <a href="/kakeibo">家計簿に戻る</a>
+</div>
+<%- include('footer') %>

@@ -1,10 +1,11 @@
 {
   "name": "node-http-server",
   "version": "1.0.0",
-  "description": "Node.js example server starter project",
-  "main": "src/index.js",
+  "description": "家計簿，マーク，PCショートカットキーの記録",
+  "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test test/system.test.js"
   },
   "dependencies": {
     "ejs": "^3.1.10",

@@ -1,0 +1,102 @@
+/* 共通の見出しと操作 */
+:root { --accent: #205f51; --soft: #e1f1ea; --line: #dae2df; }
+.mark { --accent: #92451a; --soft: #fceadc; }
+.shortcut { --accent: #464c86; --soft: #e9eafa; }
+* { box-sizing: border-box; }
+body { color: #203833; font: 16px/1.7 system-ui, sans-serif; margin: 0; overflow-wrap: anywhere; }
+a { color: var(--accent); text-underline-offset: .2em; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.4rem, 4vw, 2rem); }
+h2 { font-size: 1.15rem; }
+.muted, .empty, footer, .notebook p { color: #526962; }
+.error { color: #a33024; }
+.bar, main, footer { width: min(1060px, 92%); margin: auto; }
+.bar, .brand, nav, footer, .page-heading, .actions, .keys {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .8rem;
+}
+.bar, footer, .page-heading { justify-content: space-between; }
+.bar, footer { padding: 1rem 0; }
+header { border-bottom: 1px solid var(--line); }
+footer { font-size: .88rem; border-top: 1px solid var(--line); }
+.brand { font-size: 1.2rem; font-weight: bold; text-decoration: none; color: inherit; }
+nav [aria-current] { font-weight: bold; text-decoration-thickness: 3px; }
+main { padding: 2rem 0 3rem; }
+main > * + *, .panel > * + * { margin-top: 1.25rem; }
+
+/* 表と入力フォーム */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: .85rem; border-bottom: 1px solid var(--line); }
+th { background: var(--soft); white-space: nowrap; }
+.amount { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td .actions { flex-wrap: nowrap; white-space: nowrap; }
+button, input, textarea, select { font: inherit; color: inherit; }
+input, textarea, select {
+    min-width: 0;
+    width: 100%;
+    padding: .55rem .7rem;
+    border: 1px solid #98aba5;
+    border-radius: 6px;
+    background: white;
+}
+.field label, legend { display: block; margin-bottom: .4rem; font-weight: bold; }
+.panel { max-width: 760px; }
+.button, button {
+    color: white;
+    background: var(--accent);
+    padding: .55rem 1rem;
+    border: 0;
+    border-radius: 7px;
+    font-size: .95rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+.secondary { color: var(--accent); background: var(--soft); }
+.danger { color: #a33024; background: #fff0ec; }
+
+/* 記録の一覧と詳細 */
+.filters { display: grid; grid-template-columns: 1fr minmax(10rem, 24%) auto; gap: .75rem; }
+.notebooks, .catalog-grid, .symbols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+    gap: 1rem;
+}
+.notebook, .record, .symbols label {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+}
+.notebook:hover, .record:hover { border-color: var(--accent); }
+.notebook svg { display: block; background: var(--soft); width: 100%; max-height: 220px; padding: 1rem; }
+.notebook h2, .notebook p { margin: 1rem 1.4rem; }
+.record, .record-title { display: flex; align-items: center; gap: 1.4rem; }
+.record { padding: 1.35rem; }
+.group { color: var(--accent); background: var(--soft); font-size: .84rem; padding: .15rem .5rem; }
+.mark-icon { flex: none; }
+.description { white-space: pre-wrap; }
+fieldset { min-width: 0; padding: 0; border: 0; margin-inline: 0; }
+.symbols { grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: .5rem; }
+.symbols label { padding: .5rem; cursor: pointer; font-size: .8rem; text-align: center; }
+.symbols .mark-icon { display: block; margin: auto; width: 40px; height: 40px; }
+.symbols input { width: auto; float: left; accent-color: var(--accent); }
+.symbols label:has(:checked) { border-color: var(--accent); background: var(--soft); }
+.keys { gap: .4rem; margin-top: .6rem; }
+kbd { border: 1px solid #c3c8d8; border-bottom-width: 3px; border-radius: 6px; padding: .16rem .55rem; }
+
+@media (max-width: 680px) {
+    .bar, nav { justify-content: center; }
+    nav, th, td, .button, button { font-size: .88rem; }
+    th, td { padding: .6rem; }
+    .filters { grid-template-columns: 1fr auto; }
+    .filters input { grid-column: 1 / -1; }
+    .notebook { display: grid; grid-template-columns: 28% 1fr; }
+    .notebook svg { grid-row: span 2; height: 100%; padding: .25rem; }
+    .notebook h2, .notebook p { margin: .6rem 1rem; font-size: .95rem; }
+    .notebook p { margin-top: 0; font-size: .84rem; }
+}

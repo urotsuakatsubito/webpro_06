@@ -1,0 +1,46 @@
+<% if (data.length === 0) { %>
+    <p class="empty">支出はありません。</p>
+<% } else { %>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <% if (showDate) { %><th scope="col">支出日</th><% } %>
+                    <th scope="col">支出先</th>
+                    <th class="amount" scope="col">使用金額</th>
+                    <% if (showActions) { %><th scope="col">操作</th><% } %>
+                </tr>
+            </thead>
+            <tbody>
+                <% for (const row of data) { %>
+                    <tr>
+                        <% if (showDate) { %>
+                            <td>
+                                <a href="/kakeibo/detail?year=<%= row.year %>&amp;month=<%= row.month %>&amp;day=<%= row.day %>"><%= row.year %>年<%= row.month %>月<%= row.day %>日</a>
+                            </td>
+                        <% } %>
+                        <td><%= row.name %></td>
+                        <td class="amount"><%= row.fee.toLocaleString('ja-JP') %>円</td>
+                        <% if (showActions) { %>
+                            <td>
+                                <div class="actions">
+                                    <a href="/kakeibo/edit/<%= row.id %>">変更</a>
+                                    <button type="button" class="danger" data-name="「<%= row.name %>」の支出" data-delete="/kakeibo/<%= row.id %>" data-return="/kakeibo/edit">削除</button>
+                                </div>
+                            </td>
+                        <% } %>
+                    </tr>
+                <% } %>
+            </tbody>
+            <% if (!showDate) { %>
+                <tfoot>
+                    <tr>
+                        <th scope="row">合計金額</th>
+                        <td class="amount"><%= total.toLocaleString('ja-JP') %>円</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            <% } %>
+        </table>
+    </div>
+<% } %>

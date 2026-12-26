@@ -1,0 +1,53 @@
+<svg class="mark-icon" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"
+     fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+    <% if (icon === "wash40" || icon === "noWash") { %>
+        <path d="M4 12 14 51H50L60 12M7 22q5-6 10 0t10 0 10 0 10 0 10 0"/>
+        <% if (icon === "wash40") { %>
+            <path stroke-width="2.6" d="M28 44V30L20 40H31"/>
+            <ellipse cx="39" cy="37" rx="4.5" ry="7" stroke-width="2.6"/>
+        <% } %>
+    <% } else if (icon === "noBleach") { %>
+        <path d="M32 7 5 54H59Z"/>
+    <% } else if (icon === "noTumble" || icon === "lineDry" || icon === "shadeFlat") { %>
+        <rect x="9" y="9" width="46" height="46"/>
+        <% if (icon === "noTumble") { %>
+            <circle cx="32" cy="32" r="21"/>
+        <% } else if (icon === "lineDry") { %>
+            <path d="M32 9V55"/>
+        <% } else { %>
+            <path d="M9 26 26 9M9 32H55"/>
+        <% } %>
+    <% } else if (icon === "noIron") { %>
+        <path d="M5 49Q11 27 32 27H52L58 49ZM22 15H49L52 27"/>
+    <% } else if (icon === "noDryClean") { %>
+        <circle cx="32" cy="32" r="23"/>
+    <% } else if (icon === "noEntry") { %>
+        <circle cx="32" cy="32" r="28" fill="#cc232c" stroke="none"/>
+        <path d="M12 32H52" stroke="white" stroke-width="10" stroke-linecap="butt"/>
+    <% } else if (icon === "stop") { %>
+        <path d="M5 10H59L32 57Z" fill="#cc232c" stroke="#cc232c" stroke-width="5"/>
+        <path d="M7 11H57L32 54Z" stroke="white" stroke-width="1.5"/>
+        <g stroke="white" stroke-width="1.8" transform="translate(5 -1) scale(.84)">
+            <path d="M20 20V31M20 24H25M15 24V31M13 31H26"/>
+            <path d="M28 22H37M29 25H36M34 20V29Q34 32 31 32T28 30Q28 28 31 28T37 31"/>
+            <path d="M42 20V32M39 23 43 22 39 30Q44 22 48 22C52 22 45 35 50 30"/>
+        </g>
+        <g stroke="white" stroke-width="1.2">
+            <path d="M25 29H23a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3H22M27 29H31M29 29V35M39 35V29H41a1.7 1.7 0 0 1 0 3.4H39"/>
+            <rect x="33" y="29" width="4" height="6" rx="2"/>
+        </g>
+    <% } else if (icon === "parking") { %>
+        <rect x="7" y="7" width="50" height="50" rx="4" fill="#175abe" stroke="white" stroke-width="2"/>
+        <path d="M25 46V18H35a8 8 0 0 1 0 16H25" stroke="white" stroke-width="6" stroke-linecap="square"/>
+    <% } else if (icon === "info") { %>
+        <circle cx="32" cy="32" r="26"/>
+        <circle cx="32" cy="19" r="3.8" fill="currentColor" stroke="none"/>
+        <path d="M27 29H32V46M26 46H38" stroke-width="5"/>
+    <% } else { %>
+        <path d="M8 8H32L58 34 34 58 8 32Z"/>
+        <circle cx="21" cy="21" r="4.5"/>
+    <% } %>
+    <% if (["noWash", "noBleach", "noTumble", "noIron", "noDryClean"].includes(icon)) { %>
+        <path d="M5 6 59 58M5 58 59 6"/>
+    <% } %>
+</svg>

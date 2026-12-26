@@ -1,0 +1,58 @@
+<% const heading = title + (row.id ? 'の変更' : 'の追加'); %>
+<%- include('header', { title: heading, section }) %>
+<h1><%= heading %></h1>
+<form class="panel" method="post" action="<%= base %><%= row.id ? '/edit/' + row.id : '/add' %>">
+    <% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+    <div class="field">
+        <label for="name"><%= isMark ? '名前' : '操作名' %></label>
+        <input id="name" name="name" value="<%= row.name %>" maxlength="60" required>
+    </div>
+    <% if (isMark) { %>
+        <div class="field">
+            <label for="category">分類</label>
+            <input id="category" name="category" maxlength="30" list="categories"
+                   value="<%= row.category %>" placeholder="例：洗濯表示" required>
+            <datalist id="categories">
+                <% for (const category of groups) { %>
+                    <option value="<%= category %>"></option>
+                <% } %>
+            </datalist>
+        </div>
+        <fieldset>
+            <legend>図記号</legend>
+            <div class="symbols">
+                <% for (const [icon, label] of Object.entries(icons)) { %>
+                    <label>
+                        <input type="radio" name="icon" value="<%= icon %>" <%= row.icon === icon ? 'checked' : '' %> required>
+                        <%- include("mark_icon", { icon }) %>
+                        <%= label %>
+                    </label>
+                <% } %>
+            </div>
+        </fieldset>
+    <% } else { %>
+        <div class="field">
+            <label for="os">OS</label>
+            <select id="os" name="os" required>
+                <% for (const os of groups) { %>
+                    <option <%= row.os === os ? 'selected' : '' %>><%= os %></option>
+                <% } %>
+            </select>
+        </div>
+        <div class="field">
+            <label for="keys">キーの組み合わせ</label>
+            <input id="keys" name="keys" value="<%= row.keys %>" maxlength="80"
+                   placeholder="例：Ctrl + Z" aria-describedby="hint" required>
+            <small id="hint" class="muted">複数のキーは + で区切ります。プラスキー自体は Plus と入力します。</small>
+        </div>
+    <% } %>
+    <div class="field">
+        <label for="detail">説明</label>
+        <textarea id="detail" name="detail" rows="4" maxlength="1000" required><%= row.detail %></textarea>
+    </div>
+    <div class="actions">
+        <button type="submit"><%= row.id ? '変更を保存' : '登録' %></button>
+        <a class="button secondary" href="<%= base %><%= row.id ? '/detail/' + row.id : '' %>">キャンセル</a>
+    </div>
+</form>
+<%- include('footer') %>

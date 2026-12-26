@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %> | くらしノート</title>
+    <link rel="stylesheet" href="/public/style.css">
+    <script src="/public/delete.js" defer></script>
+</head>
+<body class="<%= section %>">
+<header>
+    <div class="bar">
+        <a class="brand" href="/">
+            <svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
+                <rect x="4" y="3" width="27" height="30" rx="4" fill="#214e46"/>
+                <path d="M18 3v14l4-3 4 3V3" fill="#ffd08a"/>
+                <path d="M2 10h6M2 18h6M2 26h6" stroke="#87bba7" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            くらしノート
+        </a>
+        <nav aria-label="システム選択">
+            <% for (const [key, label] of Object.entries({ kakeibo: "家計簿", mark: "マーク", shortcut: "ショートカットキー" })) { %>
+                <a href="/<%= key %>" <%= section === key ? 'aria-current=page' : '' %>><%= label %></a>
+            <% } %>
+        </nav>
+    </div>
+</header>
+<main>

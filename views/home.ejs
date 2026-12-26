@@ -1,0 +1,63 @@
+<%- include('header', { title: 'ホーム', section: 'home' }) %>
+<h1>ノートを選ぶ</h1>
+<div class="notebooks">
+    <a href="/kakeibo" class="notebook">
+        <svg viewBox="0 0 280 180" aria-hidden="true">
+            <g fill="none" stroke="#204c43" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+                <ellipse fill="#b2dbca" stroke="none" cx="140" cy="153" rx="81" ry="8"/>
+                <path fill="#409883" d="M77 68q0-12 12-14l94-20q9-2 9 8v58H77Z"/>
+                <g transform="rotate(12 154 79)">
+                    <rect x="118" y="21" width="69" height="102" rx="3" fill="#fffef6"/>
+                    <path d="M129 36h27m-27 12h46m-46 12h17m20 0h9"/>
+                </g>
+                <rect x="77" y="67" width="126" height="79" rx="11" fill="#68b69c"/>
+                <path d="M182 94h26v28h-26a14 14 0 0 1 0-28Z" fill="#fefdf8"/>
+                <circle cx="184" cy="108" r="4" fill="#ffca66"/>
+                <circle cx="76" cy="126" r="24" fill="#ffcf72"/>
+                <path d="M67 114l9 12 9-12m-9 12v12m-7-12h14m-14 6h14M54 65V49m-8 8h16M215 43v10m-5-5h10"/>
+            </g>
+        </svg>
+        <h2>家計簿</h2>
+        <p>日々の支出を記録して、年・月・日ごとの合計を確認できます。</p>
+    </a>
+    <a href="/mark" class="notebook mark">
+        <svg viewBox="0 0 280 180" aria-hidden="true">
+            <g fill="none" stroke="#633e30" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse fill="#f2ceb4" stroke="none" cx="140" cy="153" rx="81" ry="8"/>
+                <path d="M100 44h46l19 21v75H81V65Z" fill="#f79f6e" transform="rotate(-17 123 92)"/>
+                <g transform="rotate(14 153 92)">
+                    <path d="M125 39h54l20 22v82h-94V61Z" fill="#fffcf5"/>
+                    <circle cx="152" cy="55" r="6" fill="#fedbbc"/>
+                    <path d="M122 82l9 39h42l9-39m-57 9q6-6 11 0t11 0 11 0 11 0 10 0"/>
+                    <path d="M147 112V99l-9 9h12"/>
+                    <ellipse cx="159" cy="106" rx="5" ry="7"/>
+                    <path d="M152 54c-1-24-30-34-22-41s29 15 22 41Z" fill="none"/>
+                </g>
+                <path d="M61 72V56m-8 8h16m140-25h12m-6-6v12m-3 80 9 6m-4-18h11" fill="none"/>
+            </g>
+        </svg>
+        <h2>マーク</h2>
+        <p>服のタグの洗濯表示や道路標識を、図記号と意味で見返せます。</p>
+    </a>
+    <a href="/shortcut" class="notebook shortcut">
+        <svg viewBox="0 0 280 180" aria-hidden="true">
+            <g fill="none" stroke="#383b65" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse fill="#cacdec" stroke="none" cx="140" cy="153" rx="81" ry="8"/>
+                <g transform="rotate(-12 102 77)">
+                    <rect x="60" y="38" width="82" height="88" rx="14" fill="#9fa7e4"/>
+                    <rect x="60" y="38" width="82" height="74" rx="14" fill="#fffefa"/>
+                    <path fill="none" d="M92 66h18v18H92Zm0 0h-7a7 7 0 1 1 7-7v7m18 0v-7a7 7 0 1 1 7 7h-7m0 18h7a7 7 0 1 1-7 7v-7m-18 0v7a7 7 0 1 1-7-7h7"/>
+                </g>
+                <g transform="rotate(9 178 101)">
+                    <rect x="143" y="64" width="76" height="84" rx="14" fill="#838acf"/>
+                    <rect x="143" y="64" width="76" height="70" rx="14" fill="#bdc4ff"/>
+                    <path d="M169 85h24l-24 28h24" stroke-width="5" fill="none"/>
+                </g>
+                <path d="M175 28v19m-9-10h18m30 3 9-10m1 21 12-3M47 103l-11 3m17 9-7 8"/>
+            </g>
+        </svg>
+        <h2>ショートカットキー</h2>
+        <p>WindowsとmacOSのキーの組み合わせを、操作名から探せます。</p>
+    </a>
+</div>
+<%- include('footer', { home: true }) %>

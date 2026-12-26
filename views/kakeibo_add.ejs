@@ -1,33 +1,23 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <title>支出追加</title>
-</head>
-<body>
-    <h1>支出追加</h1>
-    <form action="/kakeibo/add" method="POST">
-
-    <label>出費日</label>
-    <input type="text" name="date"
-        placeholder="yyyy/mm/dd"
-        onfocus="this.type='date'"
-        onblur="if (!this.value) this.type='text'"
-        required>
-    <br>
-
-    <label>理由</label>
-    <input type="text" name="name" required>
-    <br>
-
-    <label>使用金額</label>
-    <input type="number" name="fee" min="1" required>円
-    <br>
-
-    <input type="submit" value="登録">
-
+<% const heading = id ? '支出の変更' : '支出の追加'; %>
+<%- include('header', { title: heading, section: 'kakeibo' }) %>
+<h1><%= heading %></h1>
+<form class="panel" action="<%= id ? '/kakeibo/edit/' + id : '/kakeibo/add' %>" method="post">
+    <% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+    <div class="field">
+        <label for="date">支出日</label>
+        <input id="date" type="date" name="date" min="0001-01-01" max="9999-12-31" value="<%= date %>" required>
+    </div>
+    <div class="field">
+        <label for="name">支出先</label>
+        <input id="name" type="text" name="name" maxlength="100" value="<%= name %>" placeholder="例：スーパー" required>
+    </div>
+    <div class="field">
+        <label for="fee">使用金額（円）</label>
+        <input id="fee" type="number" name="fee" min="1" max="9007199254740991" step="1" value="<%= fee %>" required>
+    </div>
+    <div class="actions">
+        <button class="button" type="submit"><%= id ? '変更を保存' : '登録' %></button>
+        <a class="button secondary" href="<%= id ? '/kakeibo/edit' : '/kakeibo' %>">キャンセル</a>
+    </div>
 </form>
-
-    <a href="/kakeibo">初期画面に戻る</a>
-</body>
-</html>
+<%- include('footer') %>

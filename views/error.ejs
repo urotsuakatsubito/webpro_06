@@ -1,0 +1,6 @@
+<%- include('header', { title: 'エラー', section }) %>
+<section class="panel">
+    <h1><%= message %></h1>
+    <a class="button" href="/<%= section %>"><%= section ? "一覧に戻る" : "ホームに戻る" %></a>
+</section>
+<%- include('footer') %>

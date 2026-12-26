@@ -1,38 +1,13 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <title>支出詳細</title>
-</head>
-<body>
+<%- include('header', { title: '支出詳細', section: 'kakeibo' }) %>
+<div class="page-heading">
     <h1><%= year %>年<%= month %>月<%= day %>日の支出</h1>
-
-    <table>
-        <tr>
-            <th>ID</th>
-            <th>支出先</th>
-            <th>使用金額</th>
-        </tr>
-
-        <% for (let row of data) { %>
-            <tr>
-                <td><%= row.id %></td>
-                <td><%= row.name %></td>
-                <td><%= row.fee %>円</td>
-            </tr>
-        <% } %>
-
-        <tr>
-            <th colspan="2">合計金額</th>
-            <td><%= total %>円</td>
-        </tr>
-    </table>
-
-    <ul>
-        <li><a href="/kakeibo/day?year=<%= year %>&amp;month=<%= month %>">日一覧に戻る</a></li>
-        <li><a href="/kakeibo/month?year=<%= year %>">月一覧に戻る</a></li>
-        <li><a href="/kakeibo/year">年一覧に戻る</a></li>
-        <li><a href="/kakeibo">初期画面に戻る</a></li>
-    </ul>
-</body>
-</html>
+    <a class="button" href="/kakeibo/add?date=<%= date %>">支出を追加</a>
+</div>
+<%- include('kakeibo_rows', { showDate: false, showActions: true }) %>
+<div class="actions">
+    <a href="/kakeibo/day?year=<%= year %>&amp;month=<%= month %>">日一覧に戻る</a>
+    <a href="/kakeibo/month?year=<%= year %>">月一覧に戻る</a>
+    <a href="/kakeibo/year">年一覧に戻る</a>
+    <a href="/kakeibo">家計簿に戻る</a>
+</div>
+<%- include('footer') %>

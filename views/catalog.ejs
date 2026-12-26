@@ -1,0 +1,26 @@
+<%- include('header', { title, section }) %>
+<div class="page-heading">
+    <h1><%= title %>一覧</h1>
+    <a class="button" href="<%= base %>/add"><%= title %>を追加</a>
+</div>
+<form class="filters" action="<%= base %>" method="get">
+    <input type="search" name="q" value="<%= q %>" placeholder="<%= isMark ? 'マークの名前や意味を検索' : '操作名やキーを検索' %>" aria-label="キーワード">
+    <select name="<%= filter %>" aria-label="<%= isMark ? '分類' : 'OS' %>">
+        <option value="">すべての<%= isMark ? '分類' : 'OS' %></option>
+        <% if (group && !groups.includes(group)) { %><option value="<%= group %>" selected><%= group %></option><% } %>
+        <% for (const label of groups) { %>
+            <option value="<%= label %>" <%= group === label ? 'selected' : '' %>><%= label %></option>
+        <% } %>
+    </select>
+    <button type="submit" class="secondary">検索</button>
+</form>
+<div class="actions">
+    <strong><%= data.length %>件</strong>
+    <% if (q || group) { %><a href="<%= base %>">絞り込みを解除</a><% } %>
+</div>
+<% if (data.length) { %>
+    <%- include("catalog_rows", { data }) %>
+<% } else { %>
+    <p class="empty"><%= q || group ? '条件に合う記録がありません。' : 'まだ記録がありません。' %></p>
+<% } %>
+<%- include('footer') %>
