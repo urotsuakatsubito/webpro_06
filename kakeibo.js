@@ -20,7 +20,6 @@ function dateError(res) {
     return res.status(400).render("error", { message: "日付を確認してください。", section: "kakeibo" });
 }
 
-// 各支出の金額は安全な整数。合計がその範囲を超えても丸めないようにする。
 function summarize(rows, unit) {
     const totals = {};
     for (const row of rows) {

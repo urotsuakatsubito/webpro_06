@@ -12,7 +12,6 @@ before(async () => {
 });
 after(() => server.close());
 
-// 保存後は自動で転送せず、ステータスと移動先の両方を調べる。
 async function request(method, path, status, fields) {
     const response = await fetch(origin + path, {
         method, redirect: "manual",
@@ -38,7 +37,6 @@ test("家計簿の追加・日付変更・削除で各一覧と明細の金額�
     const second = "/kakeibo/detail?year=2028&month=3&day=1";
     const expense = { date: "2028-02-29", name: "文具テスト", fee: "460" };
     await get("/kakeibo/add");
-    // 編集対象をテストで追加した2件だけに限定する。
     assert.doesNotMatch(await get("/kakeibo/year"), /2028年/);
     assert.equal(await post("/kakeibo/add", expense), first);
     const detail = await get(first);
